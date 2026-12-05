@@ -36,7 +36,8 @@
     <button id="simbtn" style="margin-top:10px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);font-size:14px;font-weight:700;cursor:pointer;">Simulate close &amp; reopen</button>
     <div id="simnote" style="font-size:12px;color:var(--hatch-widget-muted);margin-top:6px;text-align:center;">Closes the launcher, reopens it — focus lands back on the tile you were on.</div>
   </div>
-  <script>
+  <script>window.hatchWidget=window.hatchWidget||{getState:function(d){return d;},setState:function(){}};</script>
+    <script>
     const C={Netflix:'#E50914',YouTube:'#FF3D3D','Disney+':'#3FD2E0','Prime Video':'#00A8E1','Pluto TV':'#FFE600','Paramount+':'#2E9BFF',Spotify:'#1DB954',Plex:'#E5A00D','HDMI 1':'#4DA3FF','HDMI 2':'#4DA3FF','HDMI 3':'#4DA3FF','Live TV':'#FF5A5A',AV:'#FFB84D','＋ Manage':'#C0C0D0',Settings:'#A678FF',Backdrops:'#FFC46B'};
     const DARK='#1A1A20';
     const apps=[
