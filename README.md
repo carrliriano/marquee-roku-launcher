@@ -40,6 +40,17 @@ behaviour).
 - **Remembers you** — reopens on the last tile you used; navigation wraps
   around every edge.
 
+## Examples
+
+![Marquee — dark room profile](examples/launcher-dark.png)
+*Dark room profile — Standard 4×3 grid, Netflix focused with its red brand glow, Inputs and System bands below.*
+
+![Marquee — Comfort density](examples/launcher-comfort.png)
+*Comfort 3×3 — the recommended density on a 55″ TV.*
+
+![Marquee — daylight profile](examples/launcher-daylight.png)
+*Daylight profile — lifted background, unfocused tiles at 78%.*
+
 ## Read the spec
 
 [`SPEC.md`](SPEC.md) is the complete design specification — layout,
