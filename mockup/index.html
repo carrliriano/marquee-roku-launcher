@@ -1,0 +1,116 @@
+<div style="box-sizing:border-box;width:100%;font-family:'Optimistic AI VF',system-ui,sans-serif;font-size:16px;line-height:22px;color:var(--hatch-widget-text);">
+  <div class="genui-v2-surface" style="background:var(--hatch-widget-surface);border:1px solid var(--hatch-widget-border);border-radius:22px;padding:12px;">
+    <div style="font-weight:700;">Marquee v2.8 — remembers, wraps, sized for your 55″</div>
+    <div style="color:var(--hatch-widget-muted);font-size:14px;line-height:20px;margin:4px 0 10px;">New: the launcher reopens on the last tile you used (try it — tap a tile, this card remembers), navigation wraps around every edge, and everything is sized for a 55″ TV from the couch. The grid is still the example — it adapts to your real app list when you give it.</div>
+    <div id="screen" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#07070c,#0b0b10 55%,#16121f);">
+      <div id="closedveil" style="display:none;position:absolute;inset:0;background:#000;z-index:5;align-items:center;justify-content:center;font-size:12px;letter-spacing:2px;opacity:0.92;">LAUNCHER CLOSED</div>
+      <div style="position:relative;height:100%;padding:9px 14px;display:flex;flex-direction:column;box-sizing:border-box;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-weight:800;font-size:13px;letter-spacing:0.2px;">CleanYourRoku</div>
+          <div id="clock" style="background:rgba(20,20,26,0.78);border:1px solid rgba(255,255,255,0.35);border-radius:999px;padding:3px 9px;font-size:10px;">—</div>
+        </div>
+        <div id="grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:7px 0 5px;"></div>
+        <div style="display:flex;gap:14px;flex:1;">
+          <div style="flex:1.6;">
+            <div style="font-size:8px;letter-spacing:2px;opacity:0.65;font-weight:700;">INPUTS</div>
+            <div id="inputs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:3px;"></div>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:8px;letter-spacing:2px;opacity:0.65;font-weight:700;">SYSTEM</div>
+            <div id="system" style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:3px;"></div>
+          </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:5px;margin-top:6px;display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:7px;">
+              <div id="spot" style="font-size:16px;font-weight:800;">Netflix</div>
+              <div id="spottag" style="font-size:8px;letter-spacing:1.6px;font-weight:700;opacity:0.6;">APP</div>
+            </div>
+            <div id="spotnote" style="font-size:10px;opacity:0.8;">OK to open</div>
+          </div>
+          <div id="dots" style="font-size:9px;opacity:0.75;letter-spacing:2px;">● ○ ○</div>
+        </div>
+      </div>
+    </div>
+    <div id="panel" style="display:none;margin-top:10px;border:1px solid var(--hatch-widget-border);border-radius:14px;padding:10px 12px;font-size:14px;line-height:20px;"></div>
+    <button id="simbtn" style="margin-top:10px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);font-size:14px;font-weight:700;cursor:pointer;">Simulate close &amp; reopen</button>
+    <div id="simnote" style="font-size:12px;color:var(--hatch-widget-muted);margin-top:6px;text-align:center;">Closes the launcher, reopens it — focus lands back on the tile you were on.</div>
+  </div>
+  <script>
+    const C={Netflix:'#E50914',YouTube:'#FF3D3D','Disney+':'#3FD2E0','Prime Video':'#00A8E1','Pluto TV':'#FFE600','Paramount+':'#2E9BFF',Spotify:'#1DB954',Plex:'#E5A00D','HDMI 1':'#4DA3FF','HDMI 2':'#4DA3FF','HDMI 3':'#4DA3FF','Live TV':'#FF5A5A',AV:'#FFB84D','＋ Manage':'#C0C0D0',Settings:'#A678FF',Backdrops:'#FFC46B'};
+    const DARK='#1A1A20';
+    const apps=[
+      {n:'Netflix',img:'logos/netflix.png',h:24,tag:'APP',note:'OK to open'},
+      {n:'YouTube',img:'logos/youtube-w.png',h:22,tag:'APP',note:'OK to open'},
+      {n:'Disney+',img:'logos/disney-w.png',h:26,tag:'APP',note:'OK to open'},
+      {n:'Prime Video',img:'logos/prime-w.png',h:24,tag:'APP',note:'OK to open'},
+      {n:'Pluto TV',img:'logos/plutotv-y.svg',h:27,tag:'APP',note:'OK to open'},
+      {n:'Paramount+',img:'logos/paramount-w.png',h:29,tag:'APP',note:'OK to open'},
+      {n:'Spotify',img:'logos/spotify.png',h:22,tag:'APP',note:'OK to open'},
+      {n:'Plex',img:'logos/plex-w.png',h:25,tag:'APP',note:'OK to open'}
+    ];
+    const hdmi='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 8.5h17l-1.8 8.5H5.3L3.5 8.5z"/><path d="M7.5 12h.01M11 12h.01M14.5 12h.01M17.5 12h.01" stroke-linecap="round" stroke-width="2.4"/></svg>';
+    const livetv='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 3.5L12 10l6.5-6.5"/><rect x="3.5" y="9.5" width="17" height="11" rx="2"/></svg>';
+    const rca='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="5.5" cy="12" r="3.4" stroke="#FF5A5A"/><circle cx="5.5" cy="12" r="0.6" fill="#FF5A5A"/><circle cx="12.5" cy="12" r="3.4" stroke="#FFFFFF"/><circle cx="12.5" cy="12" r="0.6" fill="#FFFFFF"/><circle cx="19.5" cy="12" r="3.4" stroke="#FFD84D"/><circle cx="19.5" cy="12" r="0.6" fill="#FFD84D"/></svg>';
+    const gear='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>';
+    const art='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M15.8 4.6a3.1 3.1 0 1 0 2.2 5.2 4 4 0 1 1-2.2-5.2z" fill="#FFC46B" stroke="none"/><path d="M3 19.5l5.5-5 3.8 3.2 3-2.6 5.7 4.4" /><circle cx="6.5" cy="7.5" r="0.7" fill="#fff"/><circle cx="10" cy="5" r="0.6" fill="#fff"/></svg>';
+    const inputs=[
+      {n:'HDMI 1',icon:hdmi,tag:'INPUT',note:'Switches the TV to HDMI 1'},
+      {n:'HDMI 2',icon:hdmi,tag:'INPUT',note:'Switches the TV to HDMI 2'},
+      {n:'HDMI 3',icon:hdmi,tag:'INPUT',note:'Switches the TV to HDMI 3'},
+      {n:'Live TV',icon:livetv,tag:'INPUT',note:'Switches to Live TV / antenna'},
+      {n:'AV',icon:rca,tag:'INPUT',note:'Switches to AV — red / white / yellow RCA'},
+      {n:'＋ Manage',icon:'<span style="font-size:13px;font-weight:800;">＋ −</span>',tag:'SYSTEM',note:'Add / remove apps — tap to see the two routes',manage:true}
+    ];
+    const system=[
+      {n:'Settings',icon:gear,bg:'#662D91',full:true,tag:'SYSTEM',note:'Exits to Roku Home → Settings'},
+      {n:'Backdrops',icon:art,bg:'linear-gradient(135deg,#1B2A52,#3D2C5E 60%,#7A4A21)',full:true,tag:'SYSTEM',note:'Opens the Backdrops app'}
+    ];
+    const all=[...apps,...inputs,...system];
+    let s=window.hatchWidget.getState({focus:'Netflix'});
+    function tile(a,h){
+      const on=s.focus===a.n, col=C[a.n]||'#fff';
+      const bg=a.bg||DARK;
+      const inner=a.img?`<img src="${a.img}" alt="${a.n}" style="max-width:82%;max-height:${a.h}px;object-fit:contain;display:block;"/>`:(a.full?a.icon:`${a.icon}<div style="font-size:9px;font-weight:700;letter-spacing:0.3px;">${a.n}</div>`);
+      return `<div data-n="${a.n}" style="border-radius:11px;background:${bg};${a.bg?'':'border:1px solid rgba(255,255,255,0.14);'}opacity:${on?1:0.68};${on?`box-shadow:0 0 0 3px #fff,0 0 26px ${col},0 0 8px ${col};transform:scale(1.07);z-index:2;`:''} display:flex;${a.img||a.full?'':'flex-direction:column;'}align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:all .16s ease-out;padding:${a.full?0:4}px;box-sizing:border-box;height:${h}px;overflow:hidden;">${inner}</div>`;
+    }
+    function tick(){
+      const d=new Date();
+      const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      let hh=d.getHours()%12; if(hh===0)hh=12;
+      const mm=String(d.getMinutes()).padStart(2,'0'), ap=d.getHours()>=12?'PM':'AM';
+      document.getElementById('clock').textContent=`${days[d.getDay()]}, ${mons[d.getMonth()]} ${d.getDate()}  •  ${hh}:${mm} ${ap}`;
+    }
+    function render(){
+      document.getElementById('grid').innerHTML=apps.map(a=>tile(a,38)).join('');
+      document.getElementById('inputs').innerHTML=inputs.map(a=>tile(a,35)).join('');
+      document.getElementById('system').innerHTML=system.map(a=>tile(a,77)).join('');
+      document.querySelectorAll('[data-n]').forEach(el=>el.onclick=()=>{s={focus:el.dataset.n};window.hatchWidget.setState(s);render();});
+      const cur=all.find(a=>a.n===s.focus)||apps[0];
+      document.getElementById('spot').textContent=cur.n;
+      document.getElementById('spot').style.color=C[cur.n]||'#fff';
+      document.getElementById('spottag').textContent=cur.tag||'APP';
+      document.getElementById('spotnote').textContent=cur.note;
+      document.getElementById('dots').textContent=cur.tag==='APP'?'● ○ ○':cur.tag==='INPUT'?'○ ● ○':'○ ○ ●';
+      const p=document.getElementById('panel');
+      if(cur.manage){
+        p.style.display='block';
+        p.innerHTML='<strong>Manage apps</strong><br>+ Add: install on the TV (Streaming Store), add to the launcher list on iPhone, reinstall (~5 min).<br>− Remove: delete from the launcher list + reinstall, or uninstall on the TV (* → Remove channel).';
+      } else { p.style.display='none'; }
+    }
+    window.addEventListener('hatch-widget-state',e=>{s=e.detail.state;render();});
+    document.getElementById('simbtn').onclick=()=>{
+      const veil=document.getElementById('closedveil');
+      const note=document.getElementById('simnote');
+      veil.style.display='flex';
+      note.textContent='Closed. Reopening…';
+      setTimeout(()=>{
+        veil.style.display='none';
+        render();
+        note.textContent='Reopened — focus restored to '+s.focus+', right where you left it.';
+      },1100);
+    };
+    tick(); setInterval(tick,20000);
+    render();
+  </script>
+</div>
